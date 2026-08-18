@@ -12,7 +12,7 @@ services:
     ports:
       - 3000:1337
     environment:
-      - BASE_URL=http://localhost:3000
+      - BASE_URL=https://friendly-rotary-phone-wvv9r7g9j5v6hv46w-3000.app.github.dev
       - DATABASE_URL=postgresql://postgres@postgres/planka
 
       # Optionally store the database password in secrets:
