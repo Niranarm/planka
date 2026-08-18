@@ -226,6 +226,9 @@ const List = React.memo(({ id, index }) => {
                     />
                   )}
                   {list.name}
+                  {cardIds.length > 0 && (
+                    <span className={styles.headerNameCount}> {cardIds.length}</span>
+                  )}
                 </div>
               )}
               {list.type !== ListTypes.ACTIVE && (
