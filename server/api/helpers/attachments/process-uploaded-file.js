@@ -7,6 +7,7 @@ const { rimraf } = require('rimraf');
 const { fileTypeFromFile } = require('file-type');
 const { getEncoding } = require('istextorbinary');
 const sharp = require('sharp');
+const { Readable } = require('stream');
 const filenamify = require('../../../utils/filenamify');
 const { MAX_SIZE_TO_GET_ENCODING, MAX_SIZE_TO_PROCESS_AS_IMAGE } = require('../../../constants');
 
@@ -63,44 +64,64 @@ module.exports = {
     let compressedBuffer;
 
     if (isCompressibleImage) {
+      let sourceBuffer;
       try {
-        const sourceBuffer = buffer || (await fsPromises.readFile(inputs.file.fd));
-        let pipeline = sharp(sourceBuffer, { animated: true });
-        const sourceMetadata = await pipeline.metadata();
+        sourceBuffer = buffer || (await fsPromises.readFile(inputs.file.fd));
+      } catch (error) {
+        sails.log.warn(error.stack);
+      }
 
-        if (sourceMetadata.orientation && sourceMetadata.orientation > 4) {
-          pipeline = pipeline.rotate();
+      if (sourceBuffer) {
+        try {
+          let pipeline = sharp(sourceBuffer, { animated: true });
+          const sourceMetadata = await pipeline.metadata();
+
+          if (sourceMetadata.orientation && sourceMetadata.orientation > 4) {
+            pipeline = pipeline.rotate();
+          }
+
+          pipeline = pipeline.resize(MAX_DIMENSION, MAX_DIMENSION, {
+            fit: 'inside',
+            withoutEnlargement: true,
+          });
+
+          if (mimeType === 'image/jpeg') {
+            pipeline = pipeline.jpeg({ quality: JPEG_QUALITY });
+          } else if (mimeType === 'image/png') {
+            pipeline = pipeline.png({ quality: PNG_QUALITY });
+          } else if (mimeType === 'image/webp') {
+            pipeline = pipeline.webp({ quality: WEBP_QUALITY });
+          }
+
+          compressedBuffer = await pipeline.toBuffer();
+        } catch (error) {
+          sails.log.warn(error.stack);
+          compressedBuffer = undefined;
         }
+      }
 
-        pipeline = pipeline.resize(MAX_DIMENSION, MAX_DIMENSION, {
-          fit: 'inside',
-          withoutEnlargement: true,
-        });
-
-        if (mimeType === 'image/jpeg') {
-          pipeline = pipeline.jpeg({ quality: JPEG_QUALITY });
-        } else if (mimeType === 'image/png') {
-          pipeline = pipeline.png({ quality: PNG_QUALITY });
-        } else if (mimeType === 'image/webp') {
-          pipeline = pipeline.webp({ quality: WEBP_QUALITY });
-        }
-
-        compressedBuffer = await pipeline.toBuffer();
-
-        // Only keep the compressed version if it's actually smaller
-        if (compressedBuffer.length < size) {
+      // Only keep the compressed version if it's actually smaller
+      if (compressedBuffer && compressedBuffer.length < size) {
+        const targetPath = `${dirPathSegment}/${filename}`;
+        try {
           filePath = await fileManager.save(
-            `${dirPathSegment}/${filename}`,
-            compressedBuffer,
+            targetPath,
+            Readable.from(compressedBuffer),
             inputs.file.type,
           );
           size = compressedBuffer.length;
           await rimraf(inputs.file.fd);
-        } else {
+        } catch (saveError) {
+          sails.log.warn(saveError.stack);
+          try {
+            await fileManager.deleteDir(dirPathSegment);
+          } catch (cleanupError) {
+            /* empty */
+          }
+          filePath = undefined;
           compressedBuffer = undefined;
         }
-      } catch (error) {
-        sails.log.warn(error.stack);
+      } else {
         compressedBuffer = undefined;
       }
     }
