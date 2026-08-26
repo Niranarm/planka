@@ -110,7 +110,6 @@ module.exports = {
             inputs.file.type,
           );
           size = compressedBuffer.length;
-          await rimraf(inputs.file.fd);
         } catch (saveError) {
           sails.log.warn(saveError.stack);
           try {
