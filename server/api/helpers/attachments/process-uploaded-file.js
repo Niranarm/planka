@@ -104,11 +104,8 @@ module.exports = {
       if (compressedBuffer && compressedBuffer.length < size) {
         const targetPath = `${dirPathSegment}/${filename}`;
         try {
-          filePath = await fileManager.save(
-            targetPath,
-            Readable.from(compressedBuffer),
-            inputs.file.type,
-          );
+          await fileManager.save(targetPath, Readable.from(compressedBuffer));
+          filePath = targetPath;
           size = compressedBuffer.length;
         } catch (saveError) {
           sails.log.warn(saveError.stack);

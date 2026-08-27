@@ -13,7 +13,7 @@ import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import { startStopwatch, stopStopwatch } from '../../../utils/stopwatch';
 import { isListArchiveOrTrash } from '../../../utils/record-helpers';
-import { BoardMembershipRoles, BoardViews } from '../../../constants/Enums';
+import { BoardMembershipEditorLikeRoles, BoardViews } from '../../../constants/Enums';
 import TaskList from './TaskList';
 import DueDateChip from '../DueDateChip';
 import StopwatchChip from '../StopwatchChip';
@@ -92,7 +92,7 @@ const ProjectContent = React.memo(({ cardId }) => {
     }
 
     const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
-    return !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+    return !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
   });
 
   const dispatch = useDispatch();

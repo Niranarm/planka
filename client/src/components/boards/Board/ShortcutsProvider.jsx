@@ -20,6 +20,7 @@ import { BoardShortcutsContext } from '../../../contexts';
 import Paths from '../../../constants/Paths';
 import {
   BoardContexts,
+  BoardMembershipEditorLikeRoles,
   BoardMembershipRoles,
   BoardViews,
   ListTypes,
@@ -31,21 +32,21 @@ const canCopyCard = (isManager, boardMembership) => {
     return true;
   }
 
-  return !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+  return !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
 };
 
 const canCutCard = (boardMembership) =>
-  !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+  !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
 
 const canPasteCard = (boardMembership) =>
-  !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+  !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
 
 const canEditCardName = (boardMembership, list) => {
   if (isListArchiveOrTrash(list)) {
     return false;
   }
 
-  return !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+  return !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
 };
 
 const canArchiveCard = (boardMembership, list) => {
@@ -53,7 +54,7 @@ const canArchiveCard = (boardMembership, list) => {
     return false;
   }
 
-  return !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+  return !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
 };
 
 const canUseCardMembers = (boardMembership, list) => {
@@ -69,7 +70,7 @@ const canUseCardLabels = (boardMembership, list) => {
     return false;
   }
 
-  return !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+  return !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
 };
 
 const ShortcutsProvider = React.memo(({ children }) => {

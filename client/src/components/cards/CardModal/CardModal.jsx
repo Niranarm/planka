@@ -15,7 +15,7 @@ import { useClosableModal } from '../../../hooks';
 import { isListArchiveOrTrash } from '../../../utils/record-helpers';
 import { isActiveTextElement } from '../../../utils/element-helpers';
 import Paths from '../../../constants/Paths';
-import { BoardMembershipRoles, CardTypes } from '../../../constants/Enums';
+import { BoardMembershipEditorLikeRoles, CardTypes } from '../../../constants/Enums';
 import ProjectContent from './ProjectContent';
 import StoryContent from './StoryContent';
 import AddAttachmentZone from './AddAttachmentZone';
@@ -41,7 +41,7 @@ const CardModal = React.memo(() => {
     }
 
     const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
-    return !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+    return !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
   });
 
   const dispatch = useDispatch();

@@ -10,7 +10,7 @@ import { useSelector } from 'react-redux';
 import { Draggable } from 'react-beautiful-dnd';
 
 import selectors from '../../../selectors';
-import { BoardMembershipRoles } from '../../../constants/Enums';
+import { BoardMembershipEditorLikeRoles } from '../../../constants/Enums';
 import Card from '../Card';
 
 import styles from './DraggableCard.module.scss';
@@ -22,7 +22,7 @@ const DraggableCard = React.memo(({ id, index, className, ...props }) => {
 
   const canDrag = useSelector((state) => {
     const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
-    return !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+    return !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
   });
 
   return (

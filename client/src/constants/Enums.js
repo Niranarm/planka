@@ -71,7 +71,13 @@ export const BoardContexts = {
 export const BoardMembershipRoles = {
   EDITOR: 'editor',
   VIEWER: 'viewer',
+  CONTRIBUTOR: 'contributor',
 };
+
+export const BoardMembershipEditorLikeRoles = [
+  BoardMembershipRoles.EDITOR,
+  BoardMembershipRoles.CONTRIBUTOR,
+];
 
 export const ListTypes = {
   ACTIVE: 'active',

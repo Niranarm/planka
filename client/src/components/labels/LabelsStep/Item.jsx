@@ -14,7 +14,7 @@ import { Draggable } from 'react-beautiful-dnd';
 import { Button } from 'semantic-ui-react';
 
 import selectors from '../../../selectors';
-import { BoardMembershipRoles } from '../../../constants/Enums';
+import { BoardMembershipEditorLikeRoles } from '../../../constants/Enums';
 
 import styles from './Item.module.scss';
 import globalStyles from '../../../styles.module.scss';
@@ -26,7 +26,7 @@ const Item = React.memo(({ id, index, isActive, onSelect, onDeselect, onEdit }) 
 
   const canEdit = useSelector((state) => {
     const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
-    return !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+    return !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
   });
 
   const handleToggleClick = useCallback(() => {

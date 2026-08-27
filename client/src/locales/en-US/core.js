@@ -114,6 +114,7 @@ export default {
         'Can create own projects and be invited to work in others.',
       canEditBoardLayoutAndAssignMembersToCards:
         'Can edit the board layout and assign members to cards.',
+      canEditCards: 'Can create, edit, and organize cards.',
       canManageSystemWideSettingsAndActAsProjectOwner:
         'Can manage the system wide settings and act as project owner.',
       canOnlyViewBoard: 'Can only view the board.',

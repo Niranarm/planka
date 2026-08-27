@@ -15,7 +15,7 @@ import selectors from '../../../selectors';
 import { BoardShortcutsContext } from '../../../contexts';
 import Paths from '../../../constants/Paths';
 import ClipboardTypes from '../../../constants/ClipboardTypes';
-import { BoardMembershipRoles, CardTypes } from '../../../constants/Enums';
+import { BoardMembershipEditorLikeRoles, CardTypes } from '../../../constants/Enums';
 import ProjectContent from './ProjectContent';
 import StoryContent from './StoryContent';
 import InlineContent from './InlineContent';
@@ -53,7 +53,7 @@ const Card = React.memo(({ id, isInline }) => {
     }
 
     const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
-    return !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+    return !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
   });
 
   const dispatch = useDispatch();

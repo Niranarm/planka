@@ -14,7 +14,7 @@ import { useToggle } from '../../../../lib/hooks';
 
 import selectors from '../../../../selectors';
 import { usePopupInClosableContext } from '../../../../hooks';
-import { BoardMembershipRoles } from '../../../../constants/Enums';
+import { BoardMembershipEditorLikeRoles } from '../../../../constants/Enums';
 import EditStep from './EditStep';
 import TaskList from '../../../task-lists/TaskList';
 
@@ -27,7 +27,7 @@ const Item = React.memo(({ id, index }) => {
 
   const canEdit = useSelector((state) => {
     const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
-    return !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+    return !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
   });
 
   const [isCompletedVisible, toggleCompletedVisible] = useToggle();

@@ -110,7 +110,7 @@ module.exports = {
       throw Errors.COMMENT_NOT_FOUND; // Forbidden
     }
 
-    if (boardMembership.role !== BoardMembership.Roles.EDITOR) {
+    if (!BoardMembership.EDITOR_LIKE_ROLES.includes(boardMembership.role)) {
       if (!boardMembership.canComment) {
         throw Errors.NOT_ENOUGH_RIGHTS;
       }

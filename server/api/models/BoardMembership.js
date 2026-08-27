@@ -44,7 +44,7 @@
  *           example: "1357158568008091267"
  *         role:
  *           type: string
- *           enum: [editor, viewer]
+ *           enum: [editor, viewer, contributor]
  *           description: Role of the user in the board
  *           example: editor
  *         canComment:
@@ -69,7 +69,10 @@
 const Roles = {
   EDITOR: 'editor',
   VIEWER: 'viewer',
+  CONTRIBUTOR: 'contributor',
 };
+
+const EDITOR_LIKE_ROLES = [Roles.EDITOR, Roles.CONTRIBUTOR];
 
 const SHARED_RULES = {
   role: {},
@@ -80,6 +83,9 @@ const RULES_BY_ROLE = {
   [Roles.EDITOR]: {
     canComment: { setTo: null },
   },
+  [Roles.CONTRIBUTOR]: {
+    canComment: { setTo: null },
+  },
   [Roles.VIEWER]: {
     canComment: { defaultTo: false },
   },
@@ -87,6 +93,7 @@ const RULES_BY_ROLE = {
 
 module.exports = {
   Roles,
+  EDITOR_LIKE_ROLES,
   SHARED_RULES,
   RULES_BY_ROLE,
 

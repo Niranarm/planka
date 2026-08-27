@@ -15,7 +15,7 @@ import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import { usePopupInClosableContext } from '../../../hooks';
 import { isListArchiveOrTrash, isUserStatic } from '../../../utils/record-helpers';
-import { BoardMembershipRoles } from '../../../constants/Enums';
+import { BoardMembershipEditorLikeRoles } from '../../../constants/Enums';
 import { ClosableContext } from '../../../contexts';
 import Edit from './Edit';
 import TimeAgo from '../../common/TimeAgo';
@@ -56,7 +56,7 @@ const Item = React.memo(({ id }) => {
 
     if (boardMembership) {
       isMember = true;
-      isEditor = boardMembership.role === BoardMembershipRoles.EDITOR;
+      isEditor = BoardMembershipEditorLikeRoles.includes(boardMembership.role);
     }
 
     const canEditOrDeleteAsMember =

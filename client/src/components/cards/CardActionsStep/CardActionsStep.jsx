@@ -14,7 +14,7 @@ import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import { useSteps } from '../../../hooks';
 import { isListArchiveOrTrash } from '../../../utils/record-helpers';
-import { BoardMembershipRoles, CardTypes, ListTypes } from '../../../constants/Enums';
+import { BoardMembershipEditorLikeRoles, CardTypes, ListTypes } from '../../../constants/Enums';
 import SelectCardTypeStep from '../SelectCardTypeStep';
 import EditDueDateStep from '../EditDueDateStep';
 import EditStopwatchStep from '../EditStopwatchStep';
@@ -73,7 +73,8 @@ const CardActionsStep = React.memo(({ cardId, defaultStep, onNameEdit, onClose }
     const isManager = selectors.selectIsCurrentUserManagerForCurrentProject(state);
 
     const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
-    const isEditor = !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+    const isEditor =
+      !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
 
     if (isListArchiveOrTrash(list)) {
       return {

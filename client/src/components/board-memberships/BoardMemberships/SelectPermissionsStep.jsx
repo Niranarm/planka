@@ -12,13 +12,14 @@ import { Button, Form, Icon, Menu, Radio, Segment } from 'semantic-ui-react';
 import { Popup } from '../../../lib/custom-ui';
 
 import { useForm } from '../../../hooks';
-import { BoardMembershipRoles } from '../../../constants/Enums';
+import { BoardMembershipEditorLikeRoles, BoardMembershipRoles } from '../../../constants/Enums';
 import { BoardMembershipRoleIcons } from '../../../constants/Icons';
 
 import styles from './SelectPermissionsStep.module.scss';
 
 const DESCRIPTION_BY_ROLE = {
   [BoardMembershipRoles.EDITOR]: 'common.canEditBoardLayoutAndAssignMembersToCards',
+  [BoardMembershipRoles.CONTRIBUTOR]: 'common.canEditCards',
   [BoardMembershipRoles.VIEWER]: 'common.canOnlyViewBoard',
 };
 
@@ -43,7 +44,9 @@ const SelectPermissionsStep = React.memo(
 
     const handleSubmit = useCallback(() => {
       if (!dequal(data, defaultData)) {
-        onSelect(data.role === BoardMembershipRoles.EDITOR ? omit(data, 'canComment') : data);
+        onSelect(
+          BoardMembershipEditorLikeRoles.includes(data.role) ? omit(data, 'canComment') : data,
+        );
       }
 
       onClose();
@@ -54,7 +57,7 @@ const SelectPermissionsStep = React.memo(
         setData((prevData) => ({
           ...prevData,
           role,
-          canComment: role === BoardMembershipRoles.EDITOR ? null : !!prevData.canComment,
+          canComment: BoardMembershipEditorLikeRoles.includes(role) ? null : !!prevData.canComment,
         }));
       },
       [setData],
@@ -70,7 +73,11 @@ const SelectPermissionsStep = React.memo(
         <Popup.Content>
           <Form onSubmit={handleSubmit}>
             <Menu secondary vertical className={styles.menu}>
-              {[BoardMembershipRoles.EDITOR, BoardMembershipRoles.VIEWER].map((role) => (
+              {[
+                BoardMembershipRoles.EDITOR,
+                BoardMembershipRoles.CONTRIBUTOR,
+                BoardMembershipRoles.VIEWER,
+              ].map((role) => (
                 <Menu.Item
                   key={role}
                   value={role}
@@ -84,7 +91,7 @@ const SelectPermissionsStep = React.memo(
                 </Menu.Item>
               ))}
             </Menu>
-            {data.role !== BoardMembershipRoles.EDITOR && (
+            {!BoardMembershipEditorLikeRoles.includes(data.role) && (
               <Segment basic className={styles.settings}>
                 <Radio
                   toggle

@@ -15,7 +15,7 @@ import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import { usePopupInClosableContext } from '../../../hooks';
 import { isUsableMarkdownElement } from '../../../utils/element-helpers';
-import { BoardMembershipRoles, CardTypes, ListTypes } from '../../../constants/Enums';
+import { BoardMembershipEditorLikeRoles, CardTypes, ListTypes } from '../../../constants/Enums';
 import { CardTypeIcons } from '../../../constants/Icons';
 import { ClosableContext } from '../../../contexts';
 import NameField from './NameField';
@@ -93,7 +93,7 @@ const StoryContent = React.memo(() => {
 
     if (boardMembership) {
       isMember = true;
-      isEditor = boardMembership.role === BoardMembershipRoles.EDITOR;
+      isEditor = BoardMembershipEditorLikeRoles.includes(boardMembership.role);
     }
 
     if (isInArchiveList || isInTrashList) {

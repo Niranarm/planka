@@ -17,7 +17,7 @@ import selectors from '../../../../selectors';
 import entryActions from '../../../../entry-actions';
 import { usePopupInClosableContext } from '../../../../hooks';
 import { isListArchiveOrTrash } from '../../../../utils/record-helpers';
-import { BoardMembershipRoles } from '../../../../constants/Enums';
+import { BoardMembershipEditorLikeRoles } from '../../../../constants/Enums';
 import { ClosableContext } from '../../../../contexts';
 import Paths from '../../../../constants/Paths';
 import EditName from './EditName';
@@ -51,7 +51,8 @@ const Task = React.memo(({ id, index }) => {
     }
 
     const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
-    const isEditor = !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+    const isEditor =
+      !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
 
     return {
       canEdit: isEditor,

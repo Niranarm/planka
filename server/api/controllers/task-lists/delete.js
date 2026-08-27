@@ -89,7 +89,7 @@ module.exports = {
       throw Errors.TASK_LIST_NOT_FOUND; // Forbidden
     }
 
-    if (boardMembership.role !== BoardMembership.Roles.EDITOR) {
+    if (!BoardMembership.EDITOR_LIKE_ROLES.includes(boardMembership.role)) {
       throw Errors.NOT_ENOUGH_RIGHTS;
     }
 

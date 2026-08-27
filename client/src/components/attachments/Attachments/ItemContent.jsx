@@ -14,7 +14,7 @@ import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import { usePopupInClosableContext } from '../../../hooks';
 import { isListArchiveOrTrash } from '../../../utils/record-helpers';
-import { AttachmentTypes, BoardMembershipRoles } from '../../../constants/Enums';
+import { AttachmentTypes, BoardMembershipEditorLikeRoles } from '../../../constants/Enums';
 import EditStep from './EditStep';
 import Favicon from '../../common/Favicon';
 import TimeAgo from '../../common/TimeAgo';
@@ -40,7 +40,7 @@ const ItemContent = React.forwardRef(({ id, onOpen }, ref) => {
     }
 
     const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
-    return !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+    return !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
   });
 
   const dispatch = useDispatch();

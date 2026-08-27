@@ -14,7 +14,7 @@ import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import { useSteps } from '../../../hooks';
 import { isListArchiveOrTrash } from '../../../utils/record-helpers';
-import { BoardMembershipRoles } from '../../../constants/Enums';
+import { BoardMembershipEditorLikeRoles } from '../../../constants/Enums';
 import SelectCardTypeStep from '../SelectCardTypeStep';
 import MoveCardStep from '../MoveCardStep';
 
@@ -35,7 +35,8 @@ const MoreActionsStep = React.memo(({ onClose }) => {
     const list = selectListById(state, card.listId);
 
     const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
-    const isEditor = !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+    const isEditor =
+      !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
 
     if (isListArchiveOrTrash(list)) {
       return {

@@ -60,6 +60,7 @@ export const BoardContextIcons = {
 export const BoardMembershipRoleIcons = {
   [BoardMembershipRoles.EDITOR]: 'star',
   [BoardMembershipRoles.VIEWER]: 'eye',
+  [BoardMembershipRoles.CONTRIBUTOR]: 'pencil',
 };
 
 export const ListTypeIcons = {

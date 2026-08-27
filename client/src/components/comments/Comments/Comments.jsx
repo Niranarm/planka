@@ -11,7 +11,7 @@ import { Comment, Loader } from 'semantic-ui-react';
 import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import { isListArchiveOrTrash } from '../../../utils/record-helpers';
-import { BoardMembershipRoles } from '../../../constants/Enums';
+import { BoardMembershipEditorLikeRoles } from '../../../constants/Enums';
 import Item from './Item';
 import Add from './Add';
 
@@ -38,7 +38,7 @@ const Comments = React.memo(() => {
 
     if (boardMembership) {
       isMember = true;
-      isEditor = boardMembership.role === BoardMembershipRoles.EDITOR;
+      isEditor = BoardMembershipEditorLikeRoles.includes(boardMembership.role);
     }
 
     return isEditor || (isMember && boardMembership.canComment);
