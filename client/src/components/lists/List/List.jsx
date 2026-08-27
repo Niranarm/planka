@@ -70,7 +70,7 @@ const List = React.memo(({ id, index }) => {
       return {
         canEdit: isEditModeEnabled && isEditor,
         canArchiveCards: list.type === ListTypes.CLOSED && isEditor,
-        canAddCard: isEditor,
+        canAddCard: canMoveCards,
         canPasteCard: isEditor,
         canDropCard: canMoveCards,
       };
