@@ -15,7 +15,7 @@ import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import { useField, useNestedRef, useSteps } from '../../../hooks';
 import DroppableTypes from '../../../constants/DroppableTypes';
-import { BoardMembershipEditorLikeRoles } from '../../../constants/Enums';
+import { BoardMembershipRoles } from '../../../constants/Enums';
 import Item from './Item';
 import AddStep from './AddStep';
 import EditStep from './EditStep';
@@ -33,7 +33,7 @@ const LabelsStep = React.memo(({ currentIds, cardId, title, onSelect, onDeselect
 
   const canAdd = useSelector((state) => {
     const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
-    return !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
+    return !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
   });
 
   const dispatch = useDispatch();
