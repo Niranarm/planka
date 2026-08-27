@@ -245,6 +245,7 @@ export default {
       editStopwatch_title: 'Edit Stopwatch',
       editType_title: 'Edit Type',
       editUsername_title: 'Edit Username',
+      contributor: 'Contributor',
       editor: 'Editor',
       editors: 'Editors',
       email: 'E-mail',

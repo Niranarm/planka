@@ -19,7 +19,11 @@ import selectors from '../../../selectors';
 import entryActions from '../../../entry-actions';
 import { BoardShortcutsContext } from '../../../contexts';
 import DroppableTypes from '../../../constants/DroppableTypes';
-import { BoardMembershipRoles, ListTypes } from '../../../constants/Enums';
+import {
+  BoardMembershipEditorLikeRoles,
+  BoardMembershipRoles,
+  ListTypes,
+} from '../../../constants/Enums';
 import { ListTypeIcons } from '../../../constants/Icons';
 import EditName from './EditName';
 import ActionsStep from './ActionsStep';
@@ -60,13 +64,15 @@ const List = React.memo(({ id, index }) => {
 
       const boardMembership = selectors.selectCurrentUserMembershipForCurrentBoard(state);
       const isEditor = !!boardMembership && boardMembership.role === BoardMembershipRoles.EDITOR;
+      const canMoveCards =
+        !!boardMembership && BoardMembershipEditorLikeRoles.includes(boardMembership.role);
 
       return {
         canEdit: isEditModeEnabled && isEditor,
         canArchiveCards: list.type === ListTypes.CLOSED && isEditor,
         canAddCard: isEditor,
         canPasteCard: isEditor,
-        canDropCard: isEditor,
+        canDropCard: canMoveCards,
       };
     },
     shallowEqual,
